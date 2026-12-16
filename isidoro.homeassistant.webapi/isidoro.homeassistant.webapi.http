@@ -1,0 +1,6 @@
+@isidoro.homeassistant.webapi_HostAddress = http://localhost:5023
+
+GET {{isidoro.homeassistant.webapi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

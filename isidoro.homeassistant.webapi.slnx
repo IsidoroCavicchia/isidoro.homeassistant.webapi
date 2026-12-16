@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/01 - Host Adapter/">
+    <Project Path="isidoro.homeassistant.webapi/isidoro.homeassistant.webapi.csproj" Id="ecc4ad67-2d14-4d83-b0f9-3111eed4b1e6" />
+  </Folder>
+  <Folder Name="/02 - Business/">
+    <Project Path="isidoro.homeassistant.application/isidoro.homeassistant.application.csproj" Id="f87ebd98-087a-4fed-b632-ecacaaf7f1c3" />
+    <Project Path="isidoro.homeassistant.domain/isidoro.homeassistant.domain.csproj" Id="df0553cc-748e-4825-9af8-62cac4dc7e6d" />
+  </Folder>
+  <Folder Name="/03 - External Adapter/">
+    <Project Path="isidoro.homeassistant.data/isidoro.homeassistant.data.csproj" Id="c58ac62b-56f4-4fd5-bd73-a10083ede4d1" />
+  </Folder>
+  <Folder Name="/10 - Tests/" />
+  <Folder Name="/11 - Databuilder/" />
+  <Folder Name="/Solutions Items/">
+    <File Path=".gitignore" />
+    <File Path="Dockerfile" />
+    <File Path="start.sh" />
+  </Folder>
+</Solution>

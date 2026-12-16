@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\isidoro.homeassistant.application\isidoro.homeassistant.application.csproj" />
+    <ProjectReference Include="..\isidoro.homeassistant.domain\isidoro.homeassistant.domain.csproj" />
+  </ItemGroup>
+
+</Project>
