@@ -1,4 +1,6 @@
 using isidoro.homeassistant.application.Configuration;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +12,22 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddApplication();
+
+// Tokens émis par isidoro.secureapi (OpenIddict) : validation de la signature via sa clé publique (JWKS)
+builder.Services
+	.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+	.AddJwtBearer(options =>
+	{
+		options.Authority = builder.Configuration["SecureApi:Authority"];
+		options.MapInboundClaims = false;
+		options.TokenValidationParameters.ValidateAudience = false;
+		options.TokenValidationParameters.NameClaimType = "name";
+	});
+
+builder.Services.AddAuthorizationBuilder()
+	.SetFallbackPolicy(new AuthorizationPolicyBuilder()
+		.RequireAuthenticatedUser()
+		.Build());
 
 var app = builder.Build();
 
@@ -33,6 +51,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
