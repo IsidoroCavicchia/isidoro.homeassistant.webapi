@@ -1,4 +1,5 @@
 using isidoro.homeassistant.application.Configuration;
+using isidoro.homeassistant.data.Configurations;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 
@@ -11,7 +12,9 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-builder.Services.AddApplication();
+builder.Services
+	.AddApplication()
+	.AddData();
 
 // Tokens émis par isidoro.secureapi (OpenIddict) : validation de la signature via sa clé publique (JWKS)
 builder.Services

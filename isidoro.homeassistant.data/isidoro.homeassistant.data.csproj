@@ -7,6 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\isidoro.homeassistant.application\isidoro.homeassistant.application.csproj" />
     <ProjectReference Include="..\isidoro.homeassistant.domain\isidoro.homeassistant.domain.csproj" />
   </ItemGroup>
