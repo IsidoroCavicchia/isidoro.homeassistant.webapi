@@ -1,9 +1,11 @@
 using isidoro.homeassistant.application.WeatherForecast.Primary_Ports;
 using isidoro.homeassistant.application.WeatherForecast.Primary_Ports.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace isidoro.homeassistant.webapi.Controllers
 {
+	[Authorize]
 	[ApiController]
 	[Route("[controller]")]
 	public class WeatherForecastController(
