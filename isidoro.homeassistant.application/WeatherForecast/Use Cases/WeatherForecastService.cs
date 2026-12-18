@@ -16,36 +16,27 @@ namespace isidoro.homeassistant.application.WeatherForecast.Use_Cases
 		{
 			var data = await weatherForecastRepository.GetWeatherForecastAsync();
 
-			var today = data.Where(d => d.Date.Day == DateTime.Now.Day)
-				.OrderByDescending(t => t.TemperatureC);
+			// Open-Meteo returns naive GMT times by default
+			var utcNow = DateTime.UtcNow;
+			var forecasts = data.ToList();
 
-			var now = data.Where(d => d.Date.Day == DateTime.Now.Day && d.Date.Hour == DateTime.Now.Hour)
-				.OrderByDescending(t => t.TemperatureC).First();
+			var now = forecasts
+				.OrderBy(d => Math.Abs((d.Date - utcNow).Ticks))
+				.First();
 
-			var tomorrow = data.Where(d => d.Date.Day == DateTime.Now.AddDays(1).Day)
-				.OrderByDescending(t => t.TemperatureC);
+			var result = new List<domain.WeatherForecast> { now };
 
-			var dayAfterTomorrow = data.Where(d => d.Date.Day == DateTime.Now.AddDays(2).Day)
-				.OrderByDescending(t => t.TemperatureC);
-
-			var coldToday = today.First();
-			var hotToday = today.Last();
-
-			var coldTomorrow = tomorrow.First();
-			var hotTomorrow = tomorrow.Last();
-
-			var coldDayAfterTomorrow = dayAfterTomorrow.First();
-			var hotDayAfterTomorrow = dayAfterTomorrow.Last();
-
-
-			var list = new List<domain.WeatherForecast>
+			for (var i = 0; i < 3; i++)
 			{
-				now, coldToday, hotToday,
-				coldTomorrow, hotTomorrow,
-				coldDayAfterTomorrow, hotDayAfterTomorrow
-			};
+				var day = forecasts.Where(d => d.Date.Date == utcNow.Date.AddDays(i)).ToList();
+				if (day.Count == 0)
+					continue;
 
-			return list.Select(x => new GetWeatherForecastResponse
+				result.Add(day.MinBy(d => d.TemperatureC)!);
+				result.Add(day.MaxBy(d => d.TemperatureC)!);
+			}
+
+			return result.Select(x => new GetWeatherForecastResponse
 			{
 				Date = x.Date,
 				TemperatureC = Convert.ToInt32(x.TemperatureC),
