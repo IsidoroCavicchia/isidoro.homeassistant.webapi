@@ -1,4 +1,4 @@
-﻿using isidoro.homeassistant.application.WeatherForecast.External_Ports;
+using isidoro.homeassistant.application.WeatherForecast.External_Ports;
 using isidoro.homeassistant.application.WeatherForecast.Primary_Ports;
 using isidoro.homeassistant.application.WeatherForecast.Primary_Ports.Interfaces;
 
@@ -32,8 +32,8 @@ namespace isidoro.homeassistant.application.WeatherForecast.Use_Cases
 				if (day.Count == 0)
 					continue;
 
+    result.Add(day.MaxBy(d => d.TemperatureC)!);
 				result.Add(day.MinBy(d => d.TemperatureC)!);
-				result.Add(day.MaxBy(d => d.TemperatureC)!);
 			}
 
 			return result.Select(x => new GetWeatherForecastResponse
