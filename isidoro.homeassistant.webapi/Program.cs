@@ -14,7 +14,7 @@ builder.Services.AddSwaggerGen();
 
 builder.Services
 	.AddApplication()
-	.AddData();
+	.AddData(builder.Configuration);
 
 // Tokens émis par isidoro.secureapi (OpenIddict) : validation de la signature via sa clé publique (JWKS)
 builder.Services
