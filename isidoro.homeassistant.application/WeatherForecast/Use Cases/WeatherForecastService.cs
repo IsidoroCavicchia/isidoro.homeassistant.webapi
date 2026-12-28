@@ -7,17 +7,12 @@ namespace isidoro.homeassistant.application.WeatherForecast.Use_Cases
 	public class WeatherForecastService(
 		IWeatherForecastRepository weatherForecastRepository) : IWeatherForecastService
 	{
-		private static readonly string[] Summaries =
-		[
-			"Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-		];
-
 		public async Task<IEnumerable<GetWeatherForecastResponse>> GetWeatherForecastAsync()
 		{
 			var data = await weatherForecastRepository.GetWeatherForecastAsync();
 
 			// Open-Meteo returns naive GMT times by default
-			var utcNow = DateTime.UtcNow;
+			var utcNow = DateTime.Now;
 			var forecasts = data.ToList();
 
 			var now = forecasts
@@ -32,7 +27,7 @@ namespace isidoro.homeassistant.application.WeatherForecast.Use_Cases
 				if (day.Count == 0)
 					continue;
 
-    result.Add(day.MaxBy(d => d.TemperatureC)!);
+				result.Add(day.MaxBy(d => d.TemperatureC)!);
 				result.Add(day.MinBy(d => d.TemperatureC)!);
 			}
 
